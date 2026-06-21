@@ -1,0 +1,179 @@
+/* SUN ICE — Home page (clean, photographic) */
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 78vh;
+  color: var(--paper);
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+}
+.hero__photo {
+  position: absolute; inset: 0;
+  background-image: url("../assets/imagery/lifestyle_mango_pool.png");
+  background-size: cover;
+  background-position: center 35%;
+}
+.hero__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%),
+    linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 55%);
+}
+.hero__inner {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 96px 32px 96px;
+  min-height: 78vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+  font-size: clamp(56px, 9vw, 144px);
+  margin: 0 0 20px;
+  color: var(--paper);
+  max-width: 12ch;
+}
+.hero__headline .y { color: var(--sun-yellow); }
+.hero__sub {
+  margin: 0 0 28px;
+  font-size: 18px; line-height: 1.5;
+  max-width: 42ch;
+  opacity: 0.95;
+}
+
+/* Flavor wall — bottles in their own color blocks */
+.flavors { background: var(--paper); padding: 112px 0 0; }
+.flavors__head { max-width: 1100px; margin: 0 auto 64px; padding: 0 32px; text-align: center; }
+.flavors__head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  font-size: clamp(48px, 7vw, 96px);
+  margin: 0;
+}
+.flavors__head p {
+  margin: 16px auto 0;
+  font-size: 18px;
+  max-width: 44ch;
+  color: var(--fg-muted);
+}
+.flavor-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.flavor {
+  aspect-ratio: 3 / 4;
+  background: var(--flavor);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 240ms cubic-bezier(.2,0,0,1);
+}
+.flavor:hover { z-index: 2; }
+.flavor img {
+  height: 80%;
+  width: auto;
+  filter: drop-shadow(0 24px 28px rgba(0,0,0,0.22));
+  transition: transform 320ms cubic-bezier(.2,0,0,1);
+}
+.flavor:hover img { transform: translateY(-10px); }
+.flavor__name {
+  position: absolute;
+  bottom: 26px;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* Locator strip (yellow, calm, centered) */
+.locator-strip {
+  background: var(--sun-yellow);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 96px 0;
+}
+.locator-strip__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  text-align: center;
+}
+.locator-strip h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  font-size: clamp(48px, 7vw, 104px);
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.locator-strip p {
+  font-size: 17px;
+  margin: 0 auto 32px;
+  max-width: 38ch;
+}
+.locator-strip__form {
+  display: flex; align-items: stretch;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 0 var(--ink);
+  overflow: hidden;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.locator-strip__form input {
+  flex: 1; border: none; outline: none;
+  padding: 18px 22px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  min-width: 0;
+}
+.locator-strip__form button {
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 14px;
+  padding: 0 26px;
+  cursor: pointer;
+}
+.locator-strip__form button:hover { background: var(--ink-soft); }
+
+/* Photo bleed */
+.photo-bleed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 720px;
+  background-image: url("../assets/imagery/lifestyle_orange_fireworks.png");
+  background-size: cover;
+  background-position: center 40%;
+}
+
+@media (max-width: 900px) {
+  .flavor-wall { grid-template-columns: repeat(2, 1fr); }
+  .hero__inner { padding: 64px 20px 56px; min-height: 70vh; }
+}
+@media (max-width: 480px) {
+  .flavor__name { font-size: 15px; bottom: 18px; }
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>
+  (function(){var R='ResizeObserver',o=console.error;console.error=function(){var m=arguments[0];if(typeof m==='string'&&m.indexOf(R)!==-1)return;return o.apply(console,arguments)};window.addEventListener('error',function(e){var m=(e&&(e.message||(e.error&&e.error.message)))||'';if(typeof m==='string'&&m.indexOf(R)!==-1){if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(e.preventDefault)e.preventDefault();return false}},true)})();
+</script>
+<title>SUN ICE · Retailer Hub · 10% ABV</title>
+<meta name="description" content="Sell sheet, bottle renders, logos, and brand assets for SUN ICE retailers and distributors. 10% ABV ready-to-drink cocktails in 8 bold flavors."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="theme-color" content="#FFCC00"/>
+
+<link rel="canonical" href="https://drinksunice.com/retailers"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SUN ICE"/>
+<meta property="og:title" content="SUN ICE · Retailer Hub · 10% ABV"/>
+<meta property="og:description" content="Sell sheet, bottle renders, logos, and brand assets for SUN ICE retailers and distributors."/>
+<meta property="og:image" content="https://drinksunice.com/assets/og/og-default.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:url" content="https://drinksunice.com/retailers"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SUN ICE · Retailer Hub · 10% ABV"/>
+<meta name="twitter:description" content="Sell sheet, bottle renders, logos, and brand assets."/>
+<meta name="twitter:image" content="https://drinksunice.com/assets/og/og-default.png"/>
+
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+
+<script defer data-domain="drinksunice.com" src="https://plausible.io/js/script.outbound-links.js"></script>
+
+<link rel="stylesheet" href="styles/site.css"/>
+<script src="scripts/age-gate.js" defer></script>
+<style>
+  body { background: var(--sun-yellow); }
+  .site-nav { background: var(--sun-yellow); }
+  .ret-hero {
+    background: var(--sun-yellow);
+    padding: 96px 0 56px;
+    text-align: center;
+  }
+  .ret-hero__bottles {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(12px, 2vw, 28px);
+    max-width: 880px;
+    margin: 32px auto 36px;
+    padding: 0 24px;
+  }
+  .ret-hero__bottles img {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 160px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 18px rgba(0,0,0,0.18));
+  }
+  .ret-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+    font-size: clamp(44px, 6vw, 88px);
+    margin: 0 0 16px;
+  }
+  .ret-hero p {
+    font-size: 17px; line-height: 1.55;
+    margin: 0 auto 28px;
+    max-width: 56ch;
+    color: var(--fg-muted);
+  }
+
+  .ret-list {
+    background: var(--sun-yellow);
+    padding: 32px 0 96px;
+    border-top: 1px solid var(--hairline);
+  }
+  .ret-list__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .ret-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ret-item h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    font-size: 22px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .ret-item p {
+    font-size: 14px;
+    color: var(--fg-muted);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .ret-item__type {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .ret-item__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 120ms ease;
+  }
+  .ret-item__btn:hover { background: var(--ink-soft); }
+  .ret-item__btn svg { width: 13px; height: 13px; }
+
+  .ret-contact {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 32px;
+    text-align: center;
+    border-top: none;
+  }
+  .ret-contact h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    font-size: clamp(28px, 3.6vw, 44px);
+    margin: 0 0 10px;
+    color: var(--paper);
+  }
+  .ret-contact p { margin: 0 0 24px; font-size: 15px; color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 600px) {
+    .ret-item { grid-template-columns: 1fr; gap: 14px; }
+    .ret-item__btn { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav site-nav--locator">
+  <div class="site-nav__inner">
+    <a href="index.html" class="site-nav__logo"><img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/></a>
+    <nav class="site-nav__links">
+<a href="media.html">Media</a>
+<a href="find.html">Find in store</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ret-hero">
+  <h1>Retailer Hub.</h1>
+  <p>Sell sheet, bottle renders, logos, and brand assets for distributors, retailers, and press.</p>
+  <div class="ret-hero__bottles" aria-hidden="true">
+    <img src="assets/bottles/Tropical_Mango.png" alt=""/>
+    <img src="assets/bottles/Sour_Cherry_Blast.png" alt=""/>
+    <img src="assets/bottles/Blue_Razz.png" alt=""/>
+    <img src="assets/bottles/Grape_Splash.png" alt=""/>
+    <img src="assets/bottles/Green_Apple_Rush.png" alt=""/>
+  </div>
+  <a class="btn" href="downloads/SUN_ICE_Sell_Sheet.pdf" download>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+    Download Sell Sheet
+  </a>
+</section>
+
+<section class="ret-list">
+  <div class="ret-list__inner">
+
+    <div class="ret-item">
+      <div>
+        <span class="ret-item__type">PDF · 2 pp</span>
+        <h3>Sell Sheet</h3>
+        <p>Flavor lineup, packaging specs, and case configuration.</p>
+      </div>
+      <a class="ret-item__btn" href="downloads/SUN_ICE_Sell_Sheet.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download
+      </a>
+    </div>
+
+    <div class="ret-item">
+      <div>
+        <span class="ret-item__type">ZIP · 4 PNG · 52 KB</span>
+        <h3>Logo Pack</h3>
+        <p>Wordmark, tagline lockup, and warning labels. Transparent PNG.</p>
+      </div>
+      <a class="ret-item__btn" href="downloads/SUN_ICE_Logo_Pack.zip" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download
+      </a>
+    </div>
+
+    <div class="ret-item">
+      <div>
+        <span class="ret-item__type">ZIP · 8 PNG · 17 MB</span>
+        <h3>Bottle Renders</h3>
+        <p>All eight SKUs on transparent backgrounds. Hi-res, studio-shot.</p>
+      </div>
+      <a class="ret-item__btn" href="downloads/SUN_ICE_Bottle_Renders.zip" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download
+      </a>
+    </div>
+
+    <div class="ret-item">
+      <div>
+        <span class="ret-item__type">ZIP · 7 JPG · 7 MB</span>
+        <h3>Lifestyle Photography</h3>
+        <p>Boats, docks, fridges, tailgates. Cleared for trade and press.</p>
+      </div>
+      <a class="ret-item__btn" href="downloads/SUN_ICE_Lifestyle_Photography.zip" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download
+      </a>
+    </div>
+
+    <div class="ret-item">
+      <div>
+        <span class="ret-item__type">By request</span>
+        <h3>POS &amp; Display Art</h3>
+        <p>End-cap, shelf talkers, case cards. Print-ready PDF + AI on request.</p>
+      </div>
+      <a class="ret-item__btn" href="contact.html?reason=wholesale">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Request
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="ret-contact">
+  <h2>Need something else?</h2>
+  <p>Talk to Wholesale Sales.</p>
+  <a class="btn btn--yellow" href="contact.html?reason=wholesale">Contact Wholesale Team <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">
+      <img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/>
+      <p><strong class="brand-line">Refreshing cocktails</strong></p>
+    </div>
+    <div><h4>Site</h4><ul class="site-foot__list">
+      <li><a href="index.html">Home</a></li><li><a href="find.html">Store Locator</a></li><li><a href="contact.html?reason=store-request">Request in Store</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="site-foot__retailer">
+      <h4>For Retailers</h4>
+      <p>Contact us for wholesale &amp; distribution inquiries.</p>
+      <a href="contact.html?reason=wholesale">Contact Wholesale Team <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="site-foot__legal">
+    <span>©2026 SUN ICE Beverages · Please drink responsibly. 21+. · <a href="privacy.html">Privacy</a> · <a href="opt-out.html">Data Opt-Out</a></span>
+    <div class="site-foot__socials">
+      <a href="https://instagram.com/drinksunice" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://tiktok.com/@drink_sun_ice" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8.5a5.5 5.5 0 01-3.5-1.2v8.2a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v2.7a2.8 2.8 0 102 2.7V3h2.6A5.5 5.5 0 0019 5.6v2.9z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

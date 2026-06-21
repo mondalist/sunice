@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>
+  (function(){var R='ResizeObserver',o=console.error;console.error=function(){var m=arguments[0];if(typeof m==='string'&&m.indexOf(R)!==-1)return;return o.apply(console,arguments)};window.addEventListener('error',function(e){var m=(e&&(e.message||(e.error&&e.error.message)))||'';if(typeof m==='string'&&m.indexOf(R)!==-1){if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(e.preventDefault)e.preventDefault();return false}},true)})();
+</script>
+<title>SUN ICE · Contact · 10% ABV</title>
+<meta name="description" content="Get in touch with SUN ICE · wholesale, distribution, press, events, and general inquiries. We reply within 1–2 business days."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="theme-color" content="#FFCC00"/>
+
+<link rel="canonical" href="https://drinksunice.com/contact"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SUN ICE"/>
+<meta property="og:title" content="SUN ICE · Contact · 10% ABV"/>
+<meta property="og:description" content="Wholesale, distribution, press, and general inquiries."/>
+<meta property="og:image" content="https://drinksunice.com/assets/og/og-default.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:url" content="https://drinksunice.com/contact"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SUN ICE · Contact · 10% ABV"/>
+<meta name="twitter:description" content="Wholesale, distribution, press, and general inquiries."/>
+<meta name="twitter:image" content="https://drinksunice.com/assets/og/og-default.png"/>
+
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+
+<script defer data-domain="drinksunice.com" src="https://plausible.io/js/script.outbound-links.js"></script>
+
+<link rel="stylesheet" href="styles/site.css"/>
+<script src="scripts/age-gate.js" defer></script>
+<style>
+  body { background: var(--sun-yellow); }
+  .contact-hero {
+    background: var(--sun-yellow);
+    padding: 16px 0 16px;
+    text-align: center;
+  }
+  .contact-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+    font-size: clamp(48px, 7vw, 96px);
+    margin: 0 0 16px;
+  }
+  .contact-hero p {
+    font-size: 17px; line-height: 1.55;
+    margin: 0 auto;
+    max-width: 48ch;
+    color: var(--fg-muted);
+  }
+
+  .contact-form-wrap {
+    background: var(--sun-yellow);
+    padding: 24px 0 96px;
+  }
+  .contact-form {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .field { display: block; margin-bottom: 24px; }
+  .field label {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .field label .req { color: var(--sun-orange-red); margin-left: 2px; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--hairline-strong);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 120ms ease;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--ink);
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.5;
+  }
+  .field--select { position: relative; }
+  .field--select::after {
+    content: "";
+    position: absolute;
+    right: 18px; bottom: 22px;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .field--row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .field--row .field { margin-bottom: 0; }
+
+  .form-submit { margin-top: 28px; }
+
+  .form-success {
+    display: none;
+    background: var(--paper-warm);
+    border: 1px solid var(--hairline-strong);
+    padding: 20px 22px;
+    margin-top: 24px;
+    border-radius: 8px;
+  }
+  .form-success.is-on { display: block; }
+  .form-success h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    font-size: 20px;
+    line-height: 1;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .form-success p { margin: 0; font-size: 14px; color: var(--fg-muted); }
+
+  .contact-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 32px;
+    text-align: center;
+    border-top: none;
+  }
+  .contact-cta h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    font-size: clamp(28px, 3.6vw, 44px);
+    margin: 0 0 10px;
+    color: var(--paper);
+  }
+  .contact-cta p { margin: 0; font-size: 15px; color: rgba(255,255,255,0.7); }
+  .contact-cta p a { color: var(--sun-yellow); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--sun-yellow); padding-bottom: 1px; }
+  .contact-cta p a:hover { color: var(--paper); border-bottom-color: var(--paper); }
+
+  @media (max-width: 600px) {
+    .field--row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav site-nav--locator">
+  <div class="site-nav__inner">
+    <a href="index.html" class="site-nav__logo"><img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/></a>
+    <nav class="site-nav__links">
+<a href="index.html#flavors">Flavors</a>
+<a href="media.html">Media</a>
+<a href="find.html">Find in store</a>
+    </nav>
+  </div>
+</header>
+
+<section class="contact-hero">
+  <h1>Hello&hellip;</h1>
+  <p>Use this form to reach out to us.</p>
+</section>
+
+<section class="contact-form-wrap">
+  <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+
+    <!-- Netlify form metadata -->
+    <input type="hidden" name="form-name" value="contact"/>
+    <p hidden aria-hidden="true"><label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"/></label></p>
+
+    <div class="field field--select">
+      <label for="reason">What&rsquo;s this about? <span class="req">*</span></label>
+      <select id="reason" name="reason" required>
+        <option value="" disabled selected>Pick a reason…</option>
+        <option value="wholesale">Wholesale &amp; Distribution</option>
+        <option value="store-request">Request SUN ICE in store</option>
+        <option value="press">Press &amp; Media</option>
+        <option value="events">Events &amp; Sponsorship</option>
+        <option value="general">General question</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="field--row">
+      <div class="field">
+        <label for="name">Your name <span class="req">*</span></label>
+        <input id="name" name="name" type="text" required placeholder="Full name"/>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input id="email" name="email" type="email" required placeholder="you@company.com"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="company">Company or store (optional)</label>
+      <input id="company" name="company" type="text" placeholder="Where you work"/>
+    </div>
+
+    <div class="field">
+      <label for="message">Message <span class="req">*</span></label>
+      <textarea id="message" name="message" required placeholder="A short note works."></textarea>
+    </div>
+
+    <div class="form-submit">
+      <button class="btn" type="submit">Send Message <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <h3>Got it.</h3>
+      <p>We&rsquo;ve routed your message to the right inbox. Expect a reply within 1&ndash;2 business days.</p>
+    </div>
+
+  </form>
+</section>
+
+<section class="contact-cta">
+  <h2>For retailers and distributors.</h2>
+  <p>Sell sheet, bottle renders, logos, and brand assets. <a href="retailers.html">Open Retailer Hub <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></p>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">
+      <img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/>
+      <p><strong class="brand-line">Refreshing cocktails</strong></p>
+    </div>
+    <div><h4>Site</h4><ul class="site-foot__list">
+      <li><a href="index.html">Home</a></li><li><a href="find.html">Store Locator</a></li><li><a href="contact.html?reason=store-request">Request in Store</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="site-foot__retailer">
+      <h4>For Retailers</h4>
+      <p>Sell sheet, bottle renders, logo, brand assets.</p>
+      <a href="retailers.html">Open Retailer Hub <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="site-foot__legal">
+    <span>©2026 SUN ICE Beverages · Please drink responsibly. 21+. · <a href="privacy.html">Privacy</a> · <a href="opt-out.html">Data Opt-Out</a></span>
+    <div class="site-foot__socials">
+      <a href="https://instagram.com/drinksunice" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://tiktok.com/@drink_sun_ice" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8.5a5.5 5.5 0 01-3.5-1.2v8.2a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v2.7a2.8 2.8 0 102 2.7V3h2.6A5.5 5.5 0 0019 5.6v2.9z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const params = new URLSearchParams(location.search);
+    const r = params.get('reason');
+    if (r) {
+      const sel = document.getElementById('reason');
+      if (sel && [...sel.options].some(o => o.value === r)) sel.value = r;
+    }
+  })();
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    // POST to Netlify Forms via AJAX, then show success in place.
+    const btn = form.querySelector('button[type="submit"]');
+    const origText = btn.innerHTML;
+    btn.innerHTML = 'Sending&hellip;';
+    btn.setAttribute('disabled', 'disabled');
+
+    try {
+      const data = new FormData(form);
+      const body = new URLSearchParams(data).toString();
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+      });
+      if (!res.ok) throw new Error('submit failed');
+      btn.innerHTML = 'Message Sent';
+      document.getElementById('formSuccess').classList.add('is-on');
+      form.querySelectorAll('input, select, textarea, button').forEach(el => el.setAttribute('disabled', 'disabled'));
+    } catch (err) {
+      btn.innerHTML = origText;
+      btn.removeAttribute('disabled');
+      alert('Sorry — something went wrong sending the form. Please email us at hello@drinksunice.com.');
+    }
+  });
+</script>
+
+</body>
+</html>

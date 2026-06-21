@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Optional: block crawlers from indexing internal/retailer ZIPs
+Disallow: /downloads/
+
+Sitemap: https://drinksunice.com/sitemap.xml

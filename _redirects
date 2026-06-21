@@ -1,0 +1,37 @@
+# SUN ICE — Netlify redirects
+#
+# This file controls URL routing on Netlify. Edit and redeploy any time.
+# Syntax:   <from>   <to>   <status>
+# 301 = permanent (preserves SEO). 200 = rewrite (URL stays the same).
+
+# === PRETTY URLS ===
+# Lets us use /find instead of /find.html in the sitemap and emails.
+/find         /find.html         200
+/contact      /contact.html      200
+/retailers    /retailers.html    200
+/privacy      /privacy.html      200
+/opt-out      /opt-out.html      200
+
+# === SHOPIFY MIGRATION (existing URLs that must NOT 404 on cutover) ===
+/pages/store-locator             /find         301
+/pages/flavors                   /#flavors     301
+/pages/contact                   /contact      301
+/pages/about-us                  /             301
+/pages/festivals                 /             301
+/pages/sun-ice-privacy-policy    /privacy      301
+/pages/data-sharing-opt-out      /opt-out      301
+
+# === SHOPIFY DEFAULT URLS — catch any stragglers ===
+# Anything we didn't explicitly map, send to the closest equivalent.
+/products/*                      /#flavors     301
+/collections/*                   /#flavors     301
+/blogs/*                         /             301
+/account*                        /             301
+/cart*                           /             301
+
+# Old pages namespace — any unmapped /pages/* goes home
+/pages/*                         /             301
+
+# === FALLBACK ===
+# Anything else 404s normally. To use a custom 404 page, create 404.html and:
+# /*    /404.html   404

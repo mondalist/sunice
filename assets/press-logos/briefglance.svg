@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 34" role="img" aria-label="BriefGlance">
+  <circle cx="15" cy="17" r="10" fill="none" stroke="#0f172a" stroke-width="2.6"></circle>
+  <circle cx="15" cy="17" r="3.3" fill="#0f172a"></circle>
+  <text x="35" y="24.5" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="21.5" fill="#0f172a"><tspan font-weight="400">Brief</tspan><tspan font-weight="700">Glance</tspan></text>
+</svg>

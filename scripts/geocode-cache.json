@@ -1,0 +1,511 @@
+{
+  "_comment": "City-level geocode cache. Key = 'CITY, ST' (uppercase). Add new entries as new retailers come in. Lat/lng is city centroid; storefront-level accuracy isn't needed for a locator.",
+  "PHILADELPHIA, PA": {
+    "lat": 39.9526,
+    "lng": -75.1652
+  },
+  "PITTSBURGH, PA": {
+    "lat": 40.4406,
+    "lng": -79.9959
+  },
+  "SCRANTON, PA": {
+    "lat": 41.409,
+    "lng": -75.6624
+  },
+  "BETHLEHEM, PA": {
+    "lat": 40.6259,
+    "lng": -75.3705
+  },
+  "ALLENTOWN, PA": {
+    "lat": 40.6084,
+    "lng": -75.4902
+  },
+  "WILKES BARRE, PA": {
+    "lat": 41.2459,
+    "lng": -75.8813
+  },
+  "READING, PA": {
+    "lat": 40.3356,
+    "lng": -75.9269
+  },
+  "EASTON, PA": {
+    "lat": 40.6884,
+    "lng": -75.2207
+  },
+  "CARBONDALE, PA": {
+    "lat": 41.5737,
+    "lng": -75.5008
+  },
+  "OLD FORGE, PA": {
+    "lat": 41.3712,
+    "lng": -75.7396
+  },
+  "DRUMS, PA": {
+    "lat": 40.9931,
+    "lng": -76.0828
+  },
+  "DUNMORE, PA": {
+    "lat": 41.4214,
+    "lng": -75.6324
+  },
+  "TUNKHANNOCK, PA": {
+    "lat": 41.5398,
+    "lng": -75.9474
+  },
+  "PITTSTON, PA": {
+    "lat": 41.3262,
+    "lng": -75.7896
+  },
+  "E. STROUDSBURG, PA": {
+    "lat": 41.004,
+    "lng": -75.1813
+  },
+  "MACUNGIE, PA": {
+    "lat": 40.5165,
+    "lng": -75.5524
+  },
+  "FREELAND, PA": {
+    "lat": 41.0179,
+    "lng": -75.8957
+  },
+  "CATASAUQUA, PA": {
+    "lat": 40.6534,
+    "lng": -75.4654
+  },
+  "SLATINGTON, PA": {
+    "lat": 40.7484,
+    "lng": -75.6135
+  },
+  "HANOVER TWP, PA": {
+    "lat": 41.2243,
+    "lng": -75.9097
+  },
+  "HAZLETON, PA": {
+    "lat": 40.9584,
+    "lng": -75.9747
+  },
+  "MOOSIC, PA": {
+    "lat": 41.3551,
+    "lng": -75.7396
+  },
+  "NANTICOKE, PA": {
+    "lat": 41.2009,
+    "lng": -76
+  },
+  "PLAINS, PA": {
+    "lat": 41.2848,
+    "lng": -75.8466
+  },
+  "DOWNINGTOWN, PA": {
+    "lat": 40.0065,
+    "lng": -75.7032
+  },
+  "UPPER DARBY, PA": {
+    "lat": 39.959,
+    "lng": -75.2588
+  },
+  "MCKEES ROCKS, PA": {
+    "lat": 40.467,
+    "lng": -80.0648
+  },
+  "EXPORT, PA": {
+    "lat": 40.4187,
+    "lng": -79.6217
+  },
+  "ALIQUIPPA, PA": {
+    "lat": 40.6234,
+    "lng": -80.2587
+  },
+  "BEACH LAKE, PA": {
+    "lat": 41.5915,
+    "lng": -75.1185
+  },
+  "COVINGTON, PA": {
+    "lat": 41.7434,
+    "lng": -77.0903
+  },
+  "GLEN LYON, PA": {
+    "lat": 41.1779,
+    "lng": -76.0717
+  },
+  "TOBYHANNA, PA": {
+    "lat": 41.1873,
+    "lng": -75.4138
+  },
+  "MAYFIELD, PA": {
+    "lat": 41.5256,
+    "lng": -75.538
+  },
+  "BATH, PA": {
+    "lat": 40.724,
+    "lng": -75.3924
+  },
+  "PLYMOUTH, PA": {
+    "lat": 41.2403,
+    "lng": -75.9469
+  },
+  "NEWFOUNDLAND, PA": {
+    "lat": 41.3014,
+    "lng": -75.3296
+  },
+  "LEHIGHTON, PA": {
+    "lat": 40.8334,
+    "lng": -75.7146
+  },
+  "LANSFORD, PA": {
+    "lat": 40.8312,
+    "lng": -75.8835
+  },
+  "NOXEN, PA": {
+    "lat": 41.4129,
+    "lng": -76.066
+  },
+  "WEST PITTSTON, PA": {
+    "lat": 41.332,
+    "lng": -75.7929
+  },
+  "WALNUTPORT, PA": {
+    "lat": 40.7548,
+    "lng": -75.5969
+  },
+  "WYOMING, PA": {
+    "lat": 41.3137,
+    "lng": -75.839
+  },
+  "MATAMORAS, PA": {
+    "lat": 41.3712,
+    "lng": -74.7029
+  },
+  "EYNON, PA": {
+    "lat": 41.5237,
+    "lng": -75.5491
+  },
+  "DICKSON CITY, PA": {
+    "lat": 41.4684,
+    "lng": -75.6357
+  },
+  "HONESDALE, PA": {
+    "lat": 41.5746,
+    "lng": -75.2576
+  },
+  "SHICKSHINNY, PA": {
+    "lat": 41.1531,
+    "lng": -76.1538
+  },
+  "NORTHAMPTON, PA": {
+    "lat": 40.6862,
+    "lng": -75.491
+  },
+  "WAYMART, PA": {
+    "lat": 41.5798,
+    "lng": -75.4063
+  },
+  "CONYNGHAM, PA": {
+    "lat": 40.9959,
+    "lng": -76.0608
+  },
+  "FORTY FORT, PA": {
+    "lat": 41.2853,
+    "lng": -75.8716
+  },
+  "PRESTON PARK, PA": {
+    "lat": 41.8023,
+    "lng": -75.3543
+  },
+  "MOUNT POCONO, PA": {
+    "lat": 41.1212,
+    "lng": -75.3613
+  },
+  "SUGARLOAF, PA": {
+    "lat": 40.999,
+    "lng": -76.0635
+  },
+  "SHAVERTOWN, PA": {
+    "lat": 41.3214,
+    "lng": -75.9579
+  },
+  "GREENFIELD TWP, PA": {
+    "lat": 41.6309,
+    "lng": -75.5363
+  },
+  "GLENOLDEN, PA": {
+    "lat": 39.899,
+    "lng": -75.2885
+  },
+  "BENSALEM, PA": {
+    "lat": 40.1037,
+    "lng": -74.951
+  },
+  "WYNCOTE, PA": {
+    "lat": 40.084,
+    "lng": -75.1546
+  },
+  "NORRISTOWN, PA": {
+    "lat": 40.1215,
+    "lng": -75.3399
+  },
+  "SHILLINGTON, PA": {
+    "lat": 40.3023,
+    "lng": -75.9646
+  },
+  "KUTZTOWN, PA": {
+    "lat": 40.5179,
+    "lng": -75.7813
+  },
+  "KENNETT SQUARE, PA": {
+    "lat": 39.8459,
+    "lng": -75.7113
+  },
+  "BOYERTOWN, PA": {
+    "lat": 40.334,
+    "lng": -75.6377
+  },
+  "POTTSTOWN, PA": {
+    "lat": 40.2454,
+    "lng": -75.6498
+  },
+  "HAVERTOWN, PA": {
+    "lat": 39.9787,
+    "lng": -75.3046
+  },
+  "PRIMOS, PA": {
+    "lat": 39.932,
+    "lng": -75.2926
+  },
+  "COLLINGDALE, PA": {
+    "lat": 39.9087,
+    "lng": -75.2766
+  },
+  "BRISTOL, PA": {
+    "lat": 40.1006,
+    "lng": -74.8516
+  },
+  "CREAMERY, PA": {
+    "lat": 40.1601,
+    "lng": -75.4677
+  },
+  "FEASTERVILLE, PA": {
+    "lat": 40.1437,
+    "lng": -75.0099
+  },
+  "ASTON, PA": {
+    "lat": 39.8654,
+    "lng": -75.4324
+  },
+  "MARS, PA": {
+    "lat": 40.6973,
+    "lng": -80.014
+  },
+  "MOON TWP, PA": {
+    "lat": 40.5089,
+    "lng": -80.2089
+  },
+  "CORAOPOLIS, PA": {
+    "lat": 40.517,
+    "lng": -80.1631
+  },
+  "GLENSHAW, PA": {
+    "lat": 40.5384,
+    "lng": -79.9628
+  },
+  "NEW BRIGHTON, PA": {
+    "lat": 40.7345,
+    "lng": -80.3098
+  },
+  "MIDLAND, PA": {
+    "lat": 40.6353,
+    "lng": -80.4537
+  },
+  "COLORADO SPRINGS, CO": {
+    "lat": 38.8339,
+    "lng": -104.8214
+  },
+  "DENVER, CO": {
+    "lat": 39.7392,
+    "lng": -104.9903
+  },
+  "LITTLETON, CO": {
+    "lat": 39.6133,
+    "lng": -105.0166
+  },
+  "AURORA, CO": {
+    "lat": 39.7294,
+    "lng": -104.8319
+  },
+  "LOVELAND, CO": {
+    "lat": 40.3978,
+    "lng": -105.0748
+  },
+  "FORT COLLINS, CO": {
+    "lat": 40.5853,
+    "lng": -105.0844
+  },
+  "GREELEY, CO": {
+    "lat": 40.4233,
+    "lng": -104.7091
+  },
+  "LONGMONT, CO": {
+    "lat": 40.1672,
+    "lng": -105.1019
+  },
+  "LAKEWOOD, CO": {
+    "lat": 39.7047,
+    "lng": -105.0814
+  },
+  "THORNTON, CO": {
+    "lat": 39.868,
+    "lng": -104.9719
+  },
+  "EVERGREEN, CO": {
+    "lat": 39.6333,
+    "lng": -105.3273
+  },
+  "ERIE, CO": {
+    "lat": 40.05,
+    "lng": -105.0497
+  },
+  "FIRESTONE, CO": {
+    "lat": 40.1108,
+    "lng": -104.9372
+  },
+  "FORT LUPTON, CO": {
+    "lat": 40.0844,
+    "lng": -104.8133
+  },
+  "BOULDER, CO": {
+    "lat": 40.015,
+    "lng": -105.2705
+  },
+  "FEDERAL HEIGHTS, CO": {
+    "lat": 39.8508,
+    "lng": -105.0153
+  },
+  "ARVADA, CO": {
+    "lat": 39.8028,
+    "lng": -105.0875
+  },
+  "FRISCO, CO": {
+    "lat": 39.5747,
+    "lng": -106.0973
+  },
+  "BRIGHTON, CO": {
+    "lat": 39.9853,
+    "lng": -104.8214
+  },
+  "FORT MORGAN, CO": {
+    "lat": 40.2503,
+    "lng": -103.8
+  },
+  "WHEAT RIDGE, CO": {
+    "lat": 39.7661,
+    "lng": -105.0772
+  },
+  "IDAHO SPRINGS, CO": {
+    "lat": 39.7425,
+    "lng": -105.5136
+  },
+  "CONIFER, CO": {
+    "lat": 39.5219,
+    "lng": -105.3083
+  },
+  "WINDSOR, CO": {
+    "lat": 40.4775,
+    "lng": -104.9014
+  },
+  "FRASER, CO": {
+    "lat": 39.9447,
+    "lng": -105.8169
+  },
+  "ELIZABETH, CO": {
+    "lat": 39.3597,
+    "lng": -104.5994
+  },
+  "SALIDA, CO": {
+    "lat": 38.5347,
+    "lng": -105.9989
+  },
+  "WALSENBURG, CO": {
+    "lat": 37.6239,
+    "lng": -104.7805
+  },
+  "ALAMOSA, CO": {
+    "lat": 37.4695,
+    "lng": -105.87
+  },
+  "MONTE VISTA, CO": {
+    "lat": 37.5836,
+    "lng": -106.1483
+  },
+  "PUEBLO, CO": {
+    "lat": 38.2544,
+    "lng": -104.6091
+  },
+  "WOODLAND PARK, CO": {
+    "lat": 38.9939,
+    "lng": -105.0569
+  },
+  "MONUMENT, CO": {
+    "lat": 39.0917,
+    "lng": -104.8728
+  },
+  "FOUNTAIN, CO": {
+    "lat": 38.6822,
+    "lng": -104.7008
+  },
+  "CANON CITY, CO": {
+    "lat": 38.4406,
+    "lng": -105.2422
+  },
+  "FALCON, CO": {
+    "lat": 38.9436,
+    "lng": -104.6094
+  },
+  "PUEBLO WEST, CO": {
+    "lat": 38.3494,
+    "lng": -104.7222
+  },
+  "TRINIDAD, CO": {
+    "lat": 37.1695,
+    "lng": -104.5005
+  },
+  "HIGHLANDS RANCH, CO": {
+    "lat": 39.5539,
+    "lng": -104.9692
+  },
+  "LA JUNTA, CO": {
+    "lat": 37.9847,
+    "lng": -103.5439
+  },
+  "FLORENCE, KY": {
+    "lat": 38.9989,
+    "lng": -84.6266
+  },
+  "COVINGTON TWP, PA": {
+    "lat": 41.3459,
+    "lng": -75.4435
+  },
+  "GOLDEN, CO": {
+    "lat": 39.7555,
+    "lng": -105.2211
+  },
+  "HELLERTOWN, PA": {
+    "lat": 40.5798,
+    "lng": -75.3393
+  },
+  "LATONIA, KY": {
+    "lat": 39.0173,
+    "lng": -84.5099
+  },
+  "NAZARETH, PA": {
+    "lat": 40.7401,
+    "lng": -75.3097
+  },
+  "STROUDSBURG, PA": {
+    "lat": 40.9868,
+    "lng": -75.1946
+  },
+  "WHITEHALL, PA": {
+    "lat": 40.6573,
+    "lng": -75.5021
+  }
+}

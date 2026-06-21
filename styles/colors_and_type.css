@@ -1,0 +1,218 @@
+/* ============================================================
+   SUN ICE — COLORS & TYPE
+   Source of truth: SUNICE_brand_guidelines.pdf (May 2026)
+   ============================================================ */
+
+/* ---------- TYPEFACES ----------
+   Headlines:  Lektorat Display Condensed Bold (Bold Monday — licensed)
+               → Substituted with Oswald (Google Fonts) for prototyping.
+   Body:       Helvetica Neue / Archivo fallback.
+   --------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@500;600;700;800&display=swap");
+
+:root {
+  /* ---------- BRAND COLORS ---------- */
+  /* Primary */
+  --sun-yellow:      #FFCB05;  /* PMS 116 C — primary brand color */
+
+  /* Secondary palette — pulled directly from brand guide.
+     Each maps to a flavor SKU in the lineup. */
+  --sun-red:         #D2232A;  /* PMS 1795 C   — Sour Cherry Blast */
+  --sun-orange-red:  #EF4123;  /* PMS Warm Red — Watermelon Punch  */
+  --sun-orange:      #F7941D;  /* PMS 144 C    — Orange Club / Mango */
+  --sun-pink:        #F5A6C8;  /* PMS 189 C    — Pink Lemonade     */
+  --sun-purple:      #B976B2;  /* PMS 2573 C   — Grape Splash      */
+  --sun-blue:        #53B7E8;  /* PMS 2995 C   — Blue Razz         */
+  --sun-green:       #8DC63F;  /* PMS 375 C    — Green Apple Rush  */
+
+  /* Neutrals — the "caution label" duo */
+  --ink:             #0A0A0A;  /* near-black, label boxes & body */
+  --ink-soft:        #1C1C1C;
+  --paper:           #FFFFFF;
+  --paper-warm:      #FFF8E1;  /* a soft yellow-tinted off-white */
+  --hairline:        rgba(10, 10, 10, 0.12);
+  --hairline-strong: rgba(10, 10, 10, 0.24);
+
+  /* Semantic / utility */
+  --bg:              var(--paper);
+  --fg:              var(--ink);
+  --fg-muted:        rgba(10, 10, 10, 0.62);
+  --fg-subtle:       rgba(10, 10, 10, 0.40);
+  --accent:          var(--sun-yellow);
+  --warn-tape-a:     var(--ink);
+  --warn-tape-b:     var(--sun-yellow);
+
+  /* ---------- TYPE STACKS ---------- */
+  --font-display: "Oswald", "Lektorat Display Condensed", "Helvetica Neue Condensed", "Arial Narrow", sans-serif;
+  --font-body:    "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ---------- TYPE SCALE ---------- */
+  /* Display is the loud, condensed voice on labels, billboards, hero lines.
+     Body is everything else. */
+  --display-1: 96px;   /* hero "READY FOR GOOD TIMES." */
+  --display-2: 72px;
+  --display-3: 56px;
+  --h1:        40px;
+  --h2:        32px;
+  --h3:        24px;
+  --body-lg:   18px;
+  --body:      16px;
+  --body-sm:   14px;
+  --caption:   12px;
+  --micro:     10px;   /* "16.9 FL OZ (500 mL)" footer text */
+
+  --lh-display: 0.92;
+  --lh-tight:   1.10;
+  --lh-body:    1.45;
+
+  --tracking-display: -0.01em;
+  --tracking-label:    0.04em;
+  --tracking-micro:    0.10em;
+
+  /* ---------- SPACING (4px base, doubled) ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+
+  /* ---------- RADII ----------
+     Labels and tape bars are SHARP. Soft rounding is reserved for
+     buttons, pills, and bottle silhouettes (visual only). */
+  --radius-0: 0px;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --radius-pill: 999px;
+
+  /* ---------- ELEVATION ----------
+     SUN ICE is flat. We use heavy black borders or solid drop shadows
+     rather than diffuse soft elevation. */
+  --shadow-stamp:  4px 4px 0 0 var(--ink);
+  --shadow-stamp-sm: 2px 2px 0 0 var(--ink);
+  --shadow-sun:    0 12px 32px -8px rgba(255, 203, 5, 0.55);
+  --shadow-card:   0 1px 0 0 var(--hairline-strong);
+
+  /* ---------- BORDERS ---------- */
+  --border-hair:    1px solid var(--hairline);
+  --border-strong:  2px solid var(--ink);
+  --border-heavy:   4px solid var(--ink);
+}
+
+/* ============================================================
+   SEMANTIC TEXT STYLES
+   ============================================================ */
+.sun-display-1,
+.sun-display-2,
+.sun-display-3,
+.sun-h1, .sun-h2, .sun-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--fg);
+  margin: 0;
+}
+.sun-display-1 { font-size: var(--display-1); }
+.sun-display-2 { font-size: var(--display-2); }
+.sun-display-3 { font-size: var(--display-3); }
+.sun-h1 { font-size: var(--h1); line-height: var(--lh-tight); }
+.sun-h2 { font-size: var(--h2); line-height: var(--lh-tight); }
+.sun-h3 { font-size: var(--h3); line-height: var(--lh-tight); }
+
+.sun-body-lg,
+.sun-body,
+.sun-body-sm,
+.sun-caption,
+.sun-micro {
+  font-family: var(--font-body);
+  color: var(--fg);
+  margin: 0;
+  font-weight: 400;
+}
+.sun-body-lg { font-size: var(--body-lg); line-height: var(--lh-body); }
+.sun-body    { font-size: var(--body);    line-height: var(--lh-body); }
+.sun-body-sm { font-size: var(--body-sm); line-height: var(--lh-body); }
+.sun-caption { font-size: var(--caption); line-height: 1.35; letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 700; }
+.sun-micro   { font-size: var(--micro);   line-height: 1.3;  letter-spacing: var(--tracking-micro); text-transform: uppercase; font-weight: 700; }
+
+.sun-body strong, .sun-body-lg strong { font-weight: 700; }
+.sun-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--body-sm);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+/* ============================================================
+   SIGNATURE BRAND COMPONENTS (utility classes)
+   ============================================================ */
+
+/* The "caution label" — black box with white display type,
+   the dominant brand mark on every bottle label. */
+.sun-label-box {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 14px 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  border-radius: var(--radius-1);
+}
+
+/* Diagonal yellow/black "caution tape" stripes — appears under the
+   wordmark on every bottle and in retail signage. */
+.sun-caution-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--warn-tape-a) 0,
+    var(--warn-tape-a) 14px,
+    var(--warn-tape-b) 14px,
+    var(--warn-tape-b) 28px
+  );
+}
+.sun-caution-tape--white {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0,
+    var(--ink) 14px,
+    var(--paper) 14px,
+    var(--paper) 28px
+  );
+}
+
+/* The "10% ALC/VOL" stamp pattern — small white box with black caution-tape edge. */
+.sun-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 4px 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Flavor tokens — set --flavor on a parent and these flow. */
+[data-flavor="cherry"]     { --flavor: var(--sun-red);        --flavor-name: "Sour Cherry Blast"; }
+[data-flavor="watermelon"] { --flavor: var(--sun-orange-red); --flavor-name: "Watermelon Punch"; }
+[data-flavor="orange"]     { --flavor: var(--sun-orange);     --flavor-name: "Orange Club"; }
+[data-flavor="mango"]      { --flavor: var(--sun-orange);     --flavor-name: "Tropical Mango"; }
+[data-flavor="pink"]       { --flavor: var(--sun-pink);       --flavor-name: "Pink Lemonade"; }
+[data-flavor="grape"]      { --flavor: var(--sun-purple);     --flavor-name: "Grape Splash"; }
+[data-flavor="blue"]       { --flavor: var(--sun-blue);       --flavor-name: "Blue Razz"; }
+[data-flavor="apple"]      { --flavor: var(--sun-green);      --flavor-name: "Green Apple Rush"; }

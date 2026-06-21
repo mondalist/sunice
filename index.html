@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>
+  (function(){var R='ResizeObserver',o=console.error;console.error=function(){var m=arguments[0];if(typeof m==='string'&&m.indexOf(R)!==-1)return;return o.apply(console,arguments)};window.addEventListener('error',function(e){var m=(e&&(e.message||(e.error&&e.error.message)))||'';if(typeof m==='string'&&m.indexOf(R)!==-1){if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(e.preventDefault)e.preventDefault();return false}},true);if(window.ResizeObserver){var O=window.ResizeObserver;window.ResizeObserver=function(cb){return new O(function(){var a=arguments,s=this;requestAnimationFrame(function(){try{cb.apply(s,a)}catch(_){}})})};window.ResizeObserver.prototype=O.prototype}})();
+</script>
+<title>SUN ICE · Refreshing Cocktails, 10% ABV</title>
+<meta name="description" content="SUN ICE: ready-to-drink party cocktails in 8 bold flavors. 10% ABV, no mixers needed."/>
+<meta name="theme-color" content="#FFCB05"/>
+<link rel="canonical" href="https://drinksunice.com/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SUN ICE"/>
+<meta property="og:title" content="SUN ICE · Refreshing Cocktails, 10% ABV"/>
+<meta property="og:description" content="Bold flavors. 10% ABV. No mixers needed."/>
+<meta property="og:image" content="https://drinksunice.com/assets/og/og-default.png"/>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+
+<link rel="stylesheet" href="styles/site.css"/>
+<script src="scripts/age-gate.js" defer></script>
+
+<style>
+  body { background: var(--paper); }
+
+  /* Yellow header + hero on home page */
+  .site-nav { background: var(--sun-yellow); }
+
+  /* ===== HERO (pack shot) ===== */
+  .hero-collage {
+    background: var(--sun-yellow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-collage__inner {
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-collage__pack {
+    display: block;
+    width: 100%;
+  }
+  .hero-collage__pack img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero-collage__copy {
+    z-index: 2;
+    padding: clamp(48px, 7vw, 96px) clamp(24px, 5vw, 80px) clamp(32px, 5vw, 64px);
+    max-width: 56ch;
+  }
+  @media (min-width: 901px) {
+    .hero-collage__inner {
+      min-height: clamp(580px, 66vh, 780px);
+    }
+    .hero-collage__pack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    .hero-collage__copy {
+      position: absolute;
+      top: clamp(40px, 8%, 96px);
+      left: 0;
+      transform: none;
+      max-width: 50%;
+      padding: 0 clamp(16px, 2vw, 40px) 0 clamp(24px, 5vw, 80px);
+    }
+  }
+  .hero-collage__copy h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.88;
+    font-size: clamp(48px, 7.5vw, 124px);
+    margin: 0 0 24px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .hero-collage__copy h1 .y { color: var(--sun-yellow); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--ink); }
+  .hero-collage__copy p {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.4vw, 22px);
+    line-height: 1.5;
+    margin: 0 0 36px;
+    max-width: 44ch;
+    color: var(--ink);
+  }
+  .pill-cta {
+    position: relative;
+    z-index: 10;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding: 18px 28px;
+    border-radius: 999px;
+    background: var(--sun-yellow);
+    color: var(--ink);
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 0 var(--ink);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .pill-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ink); }
+  .pill-cta svg { width: 16px; height: 16px; }
+
+  /* (legacy hero bottle/ice positioning removed — replaced by .hero-collage__pack image) */
+
+  /* ===== Sticker collage (about) ===== */
+  .collage {
+    background: var(--paper);
+    padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px) clamp(72px, 9vw, 128px);
+    position: relative;
+    overflow: hidden;
+  }
+  .collage__inner { max-width: 1240px; margin: 0 auto; position: relative; }
+  .collage__hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    margin: 0 0 64px;
+  }
+  .collage__hero-text { display: flex; flex-direction: column; gap: 18px; }
+  .collage__sub {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+    max-width: 30ch;
+  }
+  .collage__headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+    font-size: clamp(36px, 4.8vw, 72px);
+    margin: 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .collage__hero-sticker {
+    background: var(--paper);
+    padding: 14px 14px 26px;
+    box-shadow: 6px 6px 0 0 var(--ink);
+    border: 2px solid var(--ink);
+    transform: rotate(1.5deg);
+    max-width: 360px;
+    justify-self: end;
+  }
+  .servings-stack {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .servings-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 18px 13px;
+    font-weight: 700;
+    font-size: clamp(18px, 1.8vw, 24px);
+  }
+  .servings-row__main b {
+    margin-right: 2px;
+  }
+  .servings-row + .servings-row {
+    border-top: 2px solid var(--paper);
+  }
+  .servings-row b {
+    font-weight: 700;
+    font-size: 1.25em;
+    line-height: 0.9;
+  }
+  .servings-row__sm {
+    align-self: flex-end;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.45em;
+    line-height: 1;
+    opacity: 0.8;
+  }
+  .collage__hero-sticker img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 800px) {
+    .collage__hero { grid-template-columns: 1fr; gap: 28px; }
+    .collage__hero-sticker { transform: rotate(-1.5deg); max-width: 92%; margin: 0 auto; }
+  }
+  .collage__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 56px;
+    gap: 16px;
+    position: relative;
+  }
+  .sticker {
+    background: var(--paper);
+    padding: 10px 10px 22px;
+    box-shadow: 6px 6px 0 0 var(--ink);
+    border: 2px solid var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+  .sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sticker--rot-l  { transform: rotate(-2.2deg); }
+  .sticker--rot-r  { transform: rotate(2.5deg); }
+  .sticker--rot-l2 { transform: rotate(-1.2deg); }
+  .sticker--a { grid-column: 1 / span 5;  grid-row: 1 / span 6; }
+  .sticker--b { grid-column: 7 / span 6;  grid-row: 1 / span 5; }
+  .sticker--c { grid-column: 7 / span 4;  grid-row: 6 / span 5; }
+  .sticker--d { grid-column: 1 / span 5;  grid-row: 7 / span 5; }
+  .sticker--e { grid-column: 11 / span 2; grid-row: 6 / span 3; }
+  .stamp-callout {
+    position: absolute; z-index: 5;
+    background: var(--sun-yellow);
+    border: 3px solid var(--ink);
+    padding: 18px 22px;
+    box-shadow: 6px 6px 0 0 var(--ink);
+    transform: translate(-50%, -50%) rotate(-3deg);
+    max-width: 300px;
+    left: 42%; top: 52%;
+  }
+  .stamp-callout p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .collage__mobile { display: none; }
+  @media (max-width: 800px) {
+    .collage__grid { display: none; }
+    .collage__mobile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .collage__mobile .sticker { aspect-ratio: 4/5; padding: 8px 8px 14px; }
+  }
+
+  /* ===== Tag wall ===== */
+  .tag-wall {
+    background: var(--paper);
+    padding: clamp(64px, 8vw, 112px) clamp(24px, 4vw, 56px);
+    text-align: center;
+  }
+  .tag-wall__eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--fg-muted);
+    margin: 0 0 16px;
+  }
+  .tag-wall h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    font-size: clamp(36px, 5vw, 72px);
+    margin: 0 0 40px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .tag-wall__list {
+    list-style: none; padding: 0; margin: 0 auto;
+    max-width: 980px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 12px;
+  }
+  .tag-wall__list li {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(18px, 2vw, 28px);
+    line-height: 1;
+    padding: 14px 22px;
+    border: 2.5px solid var(--ink);
+    background: var(--flavor, var(--sun-yellow));
+    color: var(--on-flavor, var(--ink));
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+
+  /* ===== Caution tape ===== */
+  .tape-band {
+    background-image: repeating-linear-gradient(-45deg,
+      var(--ink) 0, var(--ink) 40px,
+      var(--sun-yellow) 40px, var(--sun-yellow) 80px);
+    padding: clamp(40px, 6vw, 80px) 24px;
+    text-align: center;
+  }
+  .tape-band__box {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 30px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    font-size: clamp(24px, 3.2vw, 48px);
+    line-height: 1;
+    border: 3px solid var(--paper);
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+  .tape-band__box .y { color: var(--sun-yellow); }
+
+  /* ===== Pull quote ===== */
+  .pullquote {
+    background: var(--paper);
+    padding: clamp(72px, 9vw, 128px) clamp(24px, 4vw, 56px);
+    text-align: center;
+  }
+  .pullquote blockquote {
+    margin: 0 auto 24px;
+    max-width: 980px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 1.02;
+    font-size: clamp(28px, 4vw, 56px);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .pullquote blockquote .y { color: var(--sun-yellow); -webkit-text-stroke: 1.5px var(--ink); }
+  .pullquote blockquote .y-underline {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--sun-yellow);
+    text-decoration-thickness: 0.18em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: none;
+  }
+  .pullquote__cite {
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .pullquote__cite strong { color: var(--ink); font-weight: 700; }
+
+  /* ===== Flavor lineup mini grid ===== */
+  .lineup {
+    background: var(--paper);
+    padding: clamp(48px, 6vw, 88px) clamp(24px, 4vw, 56px) clamp(32px, 4vw, 56px);
+    text-align: center;
+    border-top: 4px solid var(--ink);
+  }
+  .lineup__eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--fg-muted);
+    margin: 0 0 14px;
+  }
+  .lineup h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    font-size: clamp(40px, 6vw, 88px);
+    margin: 0 0 12px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lineup__subhead {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(16px, 1.4vw, 22px);
+    line-height: 1;
+    color: var(--ink);
+    margin: 0 0 36px;
+    opacity: 0.78;
+  }
+  .lineup__grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(18px, 1.8vw, 28px);
+  }
+  .lineup__find {
+    max-width: 1320px;
+    margin: clamp(32px, 4vw, 56px) auto 0;
+    text-align: center;
+  }
+  .mini {
+    background: var(--sun-yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0 0 var(--ink);
+    padding: clamp(34px, 3.4vw, 46px) clamp(16px, 1.6vw, 22px) clamp(22px, 2.4vw, 30px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14px;
+    background: var(--flavor);
+  }
+  .mini__meta {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: clamp(12px, 0.95vw, 14px);
+    color: var(--ink);
+  }
+  .mini__meta .dot { margin: 0 6px; opacity: 0.6; }
+  .mini:hover,
+  .mini:active {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 0 var(--ink);
+  }
+  .mini__bottle {
+    aspect-ratio: 3 / 5;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.18));
+  }
+  .mini__bottle img {
+    height: 96%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .mini__chip {
+    display: block;
+    margin-top: 18px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: clamp(13px, 1vw, 15px);
+    color: inherit;
+  }
+  .mini__name {
+    display: inline-block;
+    align-self: center;
+    margin-top: 18px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1;
+    max-width: 100%;
+    text-align: center;
+  }
+  .mini__desc {
+    margin: 14px 0 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.45;
+    color: inherit;
+    text-wrap: pretty;
+  }
+
+  /* ===== Dark finish ===== */
+  .finish {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .finish__inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: stretch;
+  }
+  .finish__media { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .finish__media img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4 / 5; }
+  .finish__copy {
+    padding: clamp(48px, 6vw, 88px) clamp(32px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .finish__copy h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+    font-size: clamp(40px, 5.5vw, 80px);
+    margin: 0;
+    color: var(--paper);
+    text-wrap: balance;
+  }
+  .finish__copy h2 .y { color: var(--sun-yellow); }
+  .finish__copy p {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.86;
+    max-width: 44ch;
+  }
+  .pill-cta--dark {
+    align-self: flex-start;
+    background: var(--sun-yellow);
+    color: var(--ink);
+    border-color: var(--sun-yellow);
+    box-shadow: none;
+  }
+  .pill-cta--dark:hover { box-shadow: none; transform: translate(-2px,-2px); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .lineup__grid { grid-template-columns: repeat(2, 1fr); }
+    .finish__inner { grid-template-columns: 1fr; }
+    .finish__media { aspect-ratio: auto; grid-template-columns: 1fr 1fr; }
+    .finish__media img { aspect-ratio: 3 / 4; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="site-nav__inner">
+    <a href="index.html" class="site-nav__logo" aria-label="SUN ICE home">
+      <img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/>
+    </a>
+    <nav class="site-nav__links" aria-label="Primary">
+      <a href="#flavors">Flavors</a>
+      <a href="media.html">Media</a>
+      <a href="find.html">Find in store</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-collage">
+  <div class="hero-collage__inner">
+    <div class="hero-collage__copy">
+      <h1>Ready to drink party cocktails</h1>
+      <p>Bold flavors. 10% ABV. No mixers needed. Just chill, sip, and enjoy. Wherever the day takes you.</p>
+      <a class="pill-cta" href="find.html">
+        Find SUN ICE near you
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <picture class="hero-collage__pack">
+      <source media="(min-width: 900px)" srcset="assets/imagery/hero_desktop.jpg"/>
+      <img src="assets/imagery/hero_mobile.jpg" alt="SUN ICE bottles on ice — Tropical Mango, Sour Cherry Blast, Green Apple Rush, Blue Razz, Grape Splash, and Pink Lemonade."/>
+    </picture>
+  </div>
+</section>
+
+<!-- CAUTION TAPE -->
+<section class="tape-band">
+  <span class="tape-band__box">Caution! <span class="y">10% ALC/VOL</span></span>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="pullquote" aria-label="Customer testimonial">
+  <blockquote>
+    "I've been stocking my events with SUN ICE and people love them! They are the <span class="y-underline">perfect party drink.</span>"
+  </blockquote>
+  <p class="pullquote__cite"><strong>Abby Marina</strong> · Event Planner</p>
+</section>
+
+<!-- LINEUP mini grid -->
+<section class="lineup" id="flavors">
+  <h2>8 Refreshing Flavors</h2>
+  <p class="lineup__subhead">Easy to carry 16.9oz bottles</p>
+  <div class="lineup__grid">
+    <div class="mini" style="--flavor: var(--sun-blue); --on-flavor: #fff;">
+      <div class="mini__bottle"><img src="assets/bottles/Blue_Razz.png" alt="Blue Razz bottle."/></div>
+      <span class="mini__name">Blue<br/>Razz</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-orange-red); --on-flavor: #fff;">
+      <div class="mini__bottle"><img src="assets/bottles/Watermelon_Punch.png" alt="Watermelon Punch bottle."/></div>
+      <span class="mini__name">Watermelon<br/>Punch</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-orange);">
+      <div class="mini__bottle"><img src="assets/bottles/Tropical_Mango.png" alt="Tropical Mango bottle."/></div>
+      <span class="mini__name">Tropical<br/>Mango</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-purple); --on-flavor: #fff;">
+      <div class="mini__bottle"><img src="assets/bottles/Grape_Splash.png" alt="Grape Splash bottle."/></div>
+      <span class="mini__name">Grape<br/>Splash</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-orange);">
+      <div class="mini__bottle"><img src="assets/bottles/Orange_Club.png" alt="Orange Club bottle."/></div>
+      <span class="mini__name">Orange<br/>Club</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-pink);">
+      <div class="mini__bottle"><img src="assets/bottles/Pink_Lemonade.png" alt="Pink Lemonade bottle."/></div>
+      <span class="mini__name">Pink<br/>Lemonade</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-green);">
+      <div class="mini__bottle"><img src="assets/bottles/Green_Apple_Rush.png" alt="Green Apple Rush bottle."/></div>
+      <span class="mini__name">Green Apple<br/>Rush</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+    <div class="mini" style="--flavor: var(--sun-red); --on-flavor: #fff;">
+      <div class="mini__bottle"><img src="assets/bottles/Sour_Cherry_Blast.png" alt="Sour Cherry Blast bottle."/></div>
+      <span class="mini__name">Sour Cherry<br/>Blast</span>
+      <span class="mini__meta">10% ABV<span class="dot">•</span>16.9oz</span>
+    </div>
+  </div>
+  <p class="lineup__find"><a class="pill-cta" href="find.html">
+    Find in store
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  </a></p>
+  </section>
+
+<!-- ABOUT SECTION: sticker collage with social photos -->
+<section class="collage">
+  <div class="collage__inner">
+    <div class="collage__hero">
+      <div class="collage__hero-text">
+        <h2 class="collage__headline">Drink from the bottle or pour over ice.</h2>
+        <div class="servings-stack">
+          <div class="servings-row"><span class="servings-row__main"><b>3</b> servings per bottle</span></div>
+          <div class="servings-row">
+            <span class="servings-row__main">Only <b>4g</b> sugar</span>
+            <span class="servings-row__sm">per<br/>serving</span>
+          </div>
+        </div>
+      </div>
+      <div class="collage__hero-sticker">
+        <img src="assets/imagery/three_cocktails_pour.png" alt="A hand pours Sour Cherry Blast SUN ICE from the bottle into a glass over ice, with two more filled glasses alongside."/>
+      </div>
+    </div>
+
+    <div class="collage__grid">
+      <div class="sticker sticker--a sticker--rot-l">
+        <img src="assets/imagery/lifestyle_01.jpg" alt="Blue Razz SUN ICE held up at a tailgate."/>
+      </div>
+      <div class="sticker sticker--b sticker--rot-r">
+        <img src="assets/imagery/lifestyle_02.jpg" alt="Tropical Mango SUN ICE in a boat cup holder with sunglasses and a towel."/>
+      </div>
+      <div class="sticker sticker--c sticker--rot-l2">
+        <img src="assets/imagery/lifestyle_05.jpg" alt="Tropical Mango SUN ICE held on a boat in the sun."/>
+      </div>
+      <div class="sticker sticker--d sticker--rot-r">
+        <img src="assets/imagery/lifestyle_03.jpg" alt="Blue Razz SUN ICE held on a boat with friends on a lake."/>
+      </div>
+      <div class="sticker sticker--e sticker--rot-l">
+        <img src="assets/imagery/lifestyle_04.jpg" alt="Green Apple Rush and Grape Splash SUN ICE on a dock by a cooler."/>
+      </div>
+      <div class="stamp-callout">
+        <p>Ready for the party. Anytime. Anywhere.</p>
+      </div>
+    </div>
+
+    <div class="collage__mobile">
+      <div class="sticker sticker--rot-l"><img src="assets/imagery/lifestyle_01.jpg" alt=""/></div>
+      <div class="sticker sticker--rot-r"><img src="assets/imagery/lifestyle_02.jpg" alt=""/></div>
+      <div class="sticker sticker--rot-r"><img src="assets/imagery/lifestyle_05.jpg" alt=""/></div>
+      <div class="sticker sticker--rot-l"><img src="assets/imagery/lifestyle_03.jpg" alt=""/></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUTION TAPE 2 -->
+<section class="tape-band">
+  <span class="tape-band__box">We believe in <span class="y">unplanned plans.</span></span>
+</section>
+
+<!-- TAG WALL -->
+<section class="tag-wall">
+  <h2>Anywhere the day takes you.</h2>
+  <ul class="tag-wall__list">
+    <li style="--flavor: var(--sun-orange-red); --on-flavor: #fff;">On the beach</li>
+    <li style="--flavor: var(--sun-yellow);">At the tailgate</li>
+    <li style="--flavor: var(--sun-blue); --on-flavor: #fff;">Après ski</li>
+    <li style="--flavor: var(--sun-red); --on-flavor: #fff;">Around the fire</li>
+    <li style="--flavor: var(--sun-orange);">Fireworks night</li>
+    <li style="--flavor: var(--sun-pink);">Pool day</li>
+    <li style="--flavor: var(--sun-purple); --on-flavor: #fff;">Movie night</li>
+    <li style="--flavor: var(--sun-green);">Backyard hang</li>
+    <li style="--flavor: var(--paper);">Anytime. Anywhere.</li>
+  </ul>
+</section>
+
+<!-- DARK FINISH -->
+<section class="finish">
+  <div class="finish__inner">
+    <div class="finish__media">
+      <img src="assets/imagery/footer_01.jpg" alt="Orange Club and Blue Razz SUN ICE in a fridge with sliced oranges."/>
+      <img src="assets/imagery/footer_02.jpg" alt="Sour Cherry Blast SUN ICE on a table with pizza boxes."/>
+    </div>
+    <div class="finish__copy">
+      <h2>Ready for <span class="y">good times.</span></h2>
+      <p>Strong enough to ride from first cheers to last laughs. No mixing, no measuring, no stress.</p>
+      <a class="pill-cta pill-cta--dark" href="find.html">
+        Find in store
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">
+      <img src="assets/logo/Sunice_logo.png" alt="SUN ICE"/>
+      <p><strong class="brand-line">Refreshing cocktails</strong></p>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul class="site-foot__list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find.html">Store Locator</a></li>
+        <li><a href="contact.html?reason=store-request">Request in Store</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="site-foot__retailer">
+      <h4>For Retailers</h4>
+      <p>Sell sheet, bottle renders, logo, and brand assets.</p>
+      <a href="retailers.html">Open Retailer Hub <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="site-foot__legal">
+    <span>©2026 SUN ICE Beverages · Please drink responsibly. 21+. · <a href="privacy.html">Privacy</a> · <a href="opt-out.html">Data Opt-Out</a></span>
+    <div class="site-foot__socials">
+      <a href="https://instagram.com/drinksunice" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://tiktok.com/@drink_sun_ice" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8.5a5.5 5.5 0 01-3.5-1.2v8.2a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v2.7a2.8 2.8 0 102 2.7V3h2.6A5.5 5.5 0 0019 5.6v2.9z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
