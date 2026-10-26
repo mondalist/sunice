@@ -1,5 +1,6 @@
 // SUN ICE — Store Locator
-// Loads retailers.json (built weekly from the rolling-3-mo CSV) and renders
+// Loads the live store feed (window.SUN_ICE_STORE_DATA, set up in find.html;
+// republished Mon/Wed/Fri) and renders
 // them on a Leaflet + CARTO Positron map with marker clustering.
 //
 // Behavior:
@@ -62,11 +63,22 @@
     map.fitBounds(US_BOUNDS, { padding: [20, 20] });
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    }).addTo(map);
+    // CARTO Positron needs a (free) API key since Sept 2026 — set in find.html.
+    // Without one, fall back to Esri's keyless light-gray canvas (max zoom 16).
+    const cartoKey = window.SUN_ICE_CARTO_KEY;
+    if (cartoKey) {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(cartoKey), {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      }).addTo(map);
+    } else {
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+      }).addTo(map);
+      map.setMaxZoom(16);
+    }
 
     clusterGroup = L.markerClusterGroup({
       showCoverageOnHover: false,
@@ -203,15 +215,10 @@
   // we re-filter to the current viewport. When they search/geolocate we
   // additionally sort by distance from origin.
   function applyFilters() {
-    // Prefer an *explicit* origin (user search or geolocation). When none is
-    // set we fall back to the current map center so the rail always reflects
-    // "what you're looking at" as you pan/zoom — closest first.
-    const explicitOrigin = state.userLocation || (state.nationalView ? null : state.center);
-    let origin = explicitOrigin;
-    if (!origin && map) {
-      const c = map.getCenter();
-      origin = { lat: c.lat, lng: c.lng };
-    }
+    // Distances are only meaningful from an *explicit* origin (user search or
+    // geolocation). Before that, the rail shows what's in view, grouped by
+    // state — measuring from the map center produced numbers that looked wrong.
+    const origin = state.userLocation || (state.nationalView ? null : state.center);
 
     // Filter to current map bounds (if the map exists yet). On the very
     // first render before the map is mounted, just use all retailers.
@@ -231,10 +238,7 @@
       f.sort((a, b) => (a.s + a.n).localeCompare(b.s + b.n));
     }
 
-    // Remember the implicit origin so renderList knows whether to show
-    // distances (yes — even at the national zoom, distance-from-center is
-    // useful) and the header eyebrow.
-    state.implicitOrigin = !explicitOrigin && origin ? origin : null;
+    state.implicitOrigin = null;
 
     state.filteredStores = f;
 
@@ -254,11 +258,8 @@
   // ---------- RENDER LIST ----------
   function renderList() {
     const stores = state.filteredStores;
-    const explicitOrigin = state.userLocation || (state.nationalView ? null : state.center);
-    // Use the implicit (map-center) origin for showing distances on each row
-    // as the user pans around, but keep the header label as "United States"
-    // until they actually search or geolocate.
-    const origin = explicitOrigin || state.implicitOrigin;
+    // Distances and "closest first" only once the user has searched or geolocated.
+    const origin = state.userLocation || (state.nationalView ? null : state.center);
 
     $count.textContent = stores.length;
     if (state.nationalView) {
@@ -501,12 +502,17 @@
     initMap();
 
     try {
-      const res = await fetch('scripts/retailers.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      let data;
+      if (window.SUN_ICE_STORE_DATA) {
+        data = await window.SUN_ICE_STORE_DATA;
+      } else {
+        const res = await fetch('scripts/retailers.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+      }
       state.retailers = data.retailers || [];
     } catch (err) {
-      console.error('Could not load retailers.json', err);
+      console.error('Could not load store data', err);
       $list.innerHTML = `<div class="empty-state"><h3>Map data unavailable</h3><p>Refresh in a moment.</p></div>`;
       return;
     }

@@ -123,7 +123,7 @@
   <div class="search-bar__status" hidden>
     <span id="resultCount">—</span> <span id="resultLabel">locations</span><span id="nearWrap" hidden> <span class="search-bar__sep">·</span> <span id="nearLabel">—</span></span>
   </div>
-  <p class="search-bar__growing">We&rsquo;re in <strong id="storeCountNum">249</strong> stores and growing rapidly. <a class="search-bar__request" href="contact.html?reason=store-request">Request in store.</a></p>
+  <p class="search-bar__growing">We&rsquo;re in <strong id="storeCountNum">417</strong> stores and growing rapidly. <a class="search-bar__request" href="contact.html?reason=store-request">Request in store.</a></p>
 </section>
 
 <main class="locator">
@@ -191,25 +191,33 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="scripts/locator-data.js"></script>
 <script>
-  // Live-count the locations from the full retailer database.
-  // Falls back to the curated map subset, then to the static text.
+  // Live store feed — republished Mon/Wed/Fri after the VIP data run.
+  // One fetch, shared by the count below and the map (scripts/locator.js).
+  // Falls back to the bundled snapshot in scripts/retailers.json if the feed is unreachable.
+  window.SUN_ICE_STORE_FEED = 'https://fydipcgrhhphkowpbbjn.supabase.co/storage/v1/object/public/store-finder/retailers.json';
+  // CARTO basemap key (free: carto.com/basemaps/apikey). Leave empty to use the keyless fallback map.
+  window.SUN_ICE_CARTO_KEY = 'cb1_4v7q_1_801d28a7e2a15466bafe34e5';
+  window.SUN_ICE_STORE_DATA = (function () {
+    function get(url) {
+      return fetch(url, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+    return get(window.SUN_ICE_STORE_FEED).catch(function (err) {
+      console.warn('Live store feed unavailable, using bundled snapshot', err);
+      return get('scripts/retailers.json');
+    });
+  })();
   (function () {
     var el = document.getElementById('storeCountNum');
     if (!el) return;
-    fetch('scripts/retailers.json', { cache: 'force-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d) return;
-        var n = (typeof d.count === 'number' && d.count) ||
-                (Array.isArray(d.retailers) && d.retailers.length) || 0;
-        if (n) el.textContent = n.toLocaleString();
-      })
-      .catch(function () {
-        var n = (window.SUN_ICE_STORES && window.SUN_ICE_STORES.length) || 0;
-        if (n) el.textContent = n.toLocaleString();
-      });
+    window.SUN_ICE_STORE_DATA.then(function (d) {
+      var n = (typeof d.count === 'number' && d.count) ||
+              (Array.isArray(d.retailers) && d.retailers.length) || 0;
+      if (n) el.textContent = n.toLocaleString();
+    }).catch(function () {});
   })();
 </script>
 <script src="scripts/locator.js"></script>
