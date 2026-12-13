@@ -11,6 +11,10 @@
 /retailers    /retailers.html    200
 /privacy      /privacy.html      200
 /opt-out      /opt-out.html      200
+/wholesale    /wholesale.html    200
+/faq          /faq.html          200
+/convenience-stores        /convenience-stores.html        200
+/sun-ice-vs-hard-seltzer   /sun-ice-vs-hard-seltzer.html   200
 
 # === SHOPIFY MIGRATION (existing URLs that must NOT 404 on cutover) ===
 /pages/store-locator             /find         301
