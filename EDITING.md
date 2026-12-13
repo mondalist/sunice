@@ -79,3 +79,10 @@ localStorage.removeItem('sunice_age_ok_v1')
 - [ ] Test the OG preview at https://opengraph.xyz
 - [ ] Test all 4 Shopify-era URLs (e.g. `/pages/store-locator`) and confirm they 301 to the new equivalent
 - [ ] Paste real privacy + opt-out policy text into the placeholder pages
+
+### 7. Header nav and links
+- The header nav is the same on every page: Flavors, FAQ, Wholesale, Media, Find in store. If you add a page to it, add it to every .html file (including press/).
+- Link to pages with root-relative pretty URLs (`/wholesale`, `/press/sun-ice-trendhunter`), never `wholesale.html`, so search engines see one URL per page that matches the canonical tag.
+
+### 8. Web-sized images
+- The homepage uses compressed WebP copies in `assets/web/`. The full-size originals in `assets/bottles/` and `assets/imagery/` stay for the Retailer Hub downloads. If you replace a homepage image, make a WebP copy (about 400 px wide for bottles, 900 px for photos) and point the page at it.
