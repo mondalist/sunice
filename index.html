@@ -842,6 +842,39 @@
     .finish__media { aspect-ratio: auto; grid-template-columns: 1fr 1fr; }
     .finish__media img { aspect-ratio: 3 / 4; }
   }
+
+  /* ===== At a glance facts + retailer band ===== */
+  .glance {
+    background: var(--paper-warm);
+    border-top: 4px solid var(--ink);
+    padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px);
+  }
+  .glance__inner { max-width: 960px; margin: 0 auto; }
+  .glance h2, .trade h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.95;
+    font-size: clamp(28px, 3.6vw, 48px);
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .glance ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px;
+    font-family: var(--font-body); font-size: 17px; line-height: 1.45; color: var(--ink);
+  }
+  .glance li { padding-left: 18px; position: relative; }
+  .glance li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--sun-yellow); border: 1.5px solid var(--ink); }
+  .glance a, .trade a { color: var(--ink); font-weight: 700; }
+  .trade {
+    background: var(--sun-yellow);
+    border-top: 4px solid var(--ink);
+    padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px);
+  }
+  .trade__inner { max-width: 960px; margin: 0 auto; }
+  .trade p { font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; }
+  @media (max-width: 640px) { .glance ul { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -944,6 +977,23 @@
   </a></p>
   </section>
 
+<!-- SUN ICE AT A GLANCE -->
+<section class="glance" aria-labelledby="glance-title">
+  <div class="glance__inner">
+    <h2 id="glance-title">SUN ICE at a glance</h2>
+    <ul>
+      <li>16.9 oz resealable bottle</li>
+      <li>10% ABV</li>
+      <li>3 servings per bottle (<a href="/sun-ice-vs-hard-seltzer">how SUN ICE compares with hard seltzer</a>)</li>
+      <li>4 g sugar per serving</li>
+      <li><strong>MSRP $3.99. Stores set their own price from $3.49 to $4.99.</strong></li>
+      <li>8 flavors</li>
+      <li>Sold in 470+ stores in 10 states, through 14 distributors</li>
+      <li>Not sold online. Find it in stores: <a href="/find">store locator</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ABOUT SECTION: sticker collage with social photos -->
 <section class="collage">
   <div class="collage__inner">
@@ -1029,6 +1079,15 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- FOR RETAILERS AND DISTRIBUTORS -->
+<section class="trade" aria-labelledby="trade-title">
+  <div class="trade__inner">
+    <h2 id="trade-title">For retailers and distributors</h2>
+    <p><strong>Stock SUN ICE.</strong> A 10% ABV ready-to-drink cocktail at a $3.99 MSRP, now in 470+ stores in 10 states, most of them convenience stores, gas stations and food marts.</p>
+    <p><a href="/wholesale">Wholesale specs and distributors</a> · <a href="/convenience-stores">For convenience stores</a> · <a href="/retailers">Retailer Hub</a></p>
   </div>
 </section>
 
