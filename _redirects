@@ -20,7 +20,11 @@
 /pages/store-locator             /find         301
 /pages/flavors                   /#flavors     301
 /pages/contact                   /contact      301
-/pages/about-us                  /             301
+/pages/wholesale                 /wholesale    301
+/pages/faq                       /faq          301
+/pages/about-us                  /faq          301
+/pages/retailers                 /retailers    301
+/pages/distributors              /wholesale    301
 /pages/festivals                 /             301
 /pages/sun-ice-privacy-policy    /privacy      301
 /pages/data-sharing-opt-out      /opt-out      301
