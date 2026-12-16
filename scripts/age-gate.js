@@ -54,7 +54,7 @@
 
   // Try to find the logo relative to the page (works whether page is at root or nested)
   // Dedicated age verification logo (different from the in-page nav logo)
-  var logoSrc = 'assets/logo/age_verification.png';
+  var logoSrc = '/assets/logo/age_verification.png';
 
   var overlay = document.createElement('div');
   overlay.className = 'age-gate';

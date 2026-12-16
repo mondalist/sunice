@@ -288,7 +288,7 @@
       <div class="rail__hint">
         <h3 class="rail__hint-title">Not in your area yet</h3>
         <p>SUN ICE doesn't ship here yet — closest retailer is shown below. Ask your local store to carry us.</p>
-        <a class="store__cta" style="margin-top:10px;" href="contact.html?reason=store-request">Request a Store →</a>
+        <a class="store__cta" style="margin-top:10px;" href="/contact?reason=store-request">Request a Store →</a>
       </div>` : '';
 
     // Header row above the list — useful context at all zooms.
