@@ -51,7 +51,7 @@ localStorage.removeItem('sunice_age_ok_v1')
 - Don't touch the existing Shopify redirects in `_redirects` — they're keeping your SEO ranking from cratering.
 
 ### 5. The OG image
-- Lives at `assets/og/og-default.png` (1200×630).
+- Lives at `assets/og/sun-ice-8-flavors-rtd-cocktail-og-image.jpg` (1200×630, 8-flavor lineup). The older `og-default.png` is no longer used.
 - If you want a per-page OG image (e.g. a different photo for the Retailer Hub), drop a 1200×630 PNG in `assets/og/` and update that page's `<meta property="og:image">` line.
 - Test previews at https://opengraph.xyz before announcing on social.
 
