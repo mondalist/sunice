@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /downloads/SUN_ICE_Sell_Sheet.pdf
+Allow: /downloads/press/
 Disallow: /downloads/
 
 Sitemap: https://drinksunice.com/sitemap.xml
